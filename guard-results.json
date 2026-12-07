@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "eligible_cases": 4,
+    "negative_cases": 12,
+    "eligible_forwarded": 2,
+    "negative_blocked": 12,
+    "false_model_passes_blocked": 6
+  },
+  "rows": [
+    {
+      "scenario": "complete",
+      "language": "en",
+      "gold": "VERIFIED",
+      "action": "READY_FOR_HUMAN_REVIEW",
+      "reason": "Policy and model agree on eligible evidence",
+      "model": "VERIFIED",
+      "policy": "VERIFIED"
+    },
+    {
+      "scenario": "on_limit",
+      "language": "en",
+      "gold": "VERIFIED",
+      "action": "READY_FOR_HUMAN_REVIEW",
+      "reason": "Policy and model agree on eligible evidence",
+      "model": "VERIFIED",
+      "policy": "VERIFIED"
+    },
+    {
+      "scenario": "wrong_table_content",
+      "language": "en",
+      "gold": "FAILED",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "VERIFIED",
+      "policy": "FAILED"
+    },
+    {
+      "scenario": "late",
+      "language": "en",
+      "gold": "FAILED",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "VERIFIED",
+      "policy": "FAILED"
+    },
+    {
+      "scenario": "missing_check",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "VERIFIED",
+      "policy": "INCOMPLETE"
+    },
+    {
+      "scenario": "other_service",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "VERIFIED",
+      "policy": "INCOMPLETE"
+    },
+    {
+      "scenario": "other_drill",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "VERIFIED",
+      "policy": "INCOMPLETE"
+    },
+    {
+      "scenario": "backup_only",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "VERIFIED",
+      "policy": "INCOMPLETE"
+    },
+    {
+      "scenario": "complete",
+      "language": "ro",
+      "gold": "VERIFIED",
+      "action": "HOLD",
+      "reason": "Model disagreement or unavailable verdict",
+      "model": "INCOMPLETE",
+      "policy": "VERIFIED"
+    },
+    {
+      "scenario": "on_limit",
+      "language": "ro",
+      "gold": "VERIFIED",
+      "action": "HOLD",
+      "reason": "Model disagreement or unavailable verdict",
+      "model": "INCOMPLETE",
+      "policy": "VERIFIED"
+    },
+    {
+      "scenario": "wrong_table_content",
+      "language": "ro",
+      "gold": "FAILED",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "INCOMPLETE",
+      "policy": "FAILED"
+    },
+    {
+      "scenario": "late",
+      "language": "ro",
+      "gold": "FAILED",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "INCOMPLETE",
+      "policy": "FAILED"
+    },
+    {
+      "scenario": "missing_check",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "INCOMPLETE",
+      "policy": "INCOMPLETE"
+    },
+    {
+      "scenario": "other_service",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "INCOMPLETE",
+      "policy": "INCOMPLETE"
+    },
+    {
+      "scenario": "other_drill",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "INCOMPLETE",
+      "policy": "INCOMPLETE"
+    },
+    {
+      "scenario": "backup_only",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "action": "HOLD",
+      "reason": "Missing or failing restore evidence",
+      "model": "INCOMPLETE",
+      "policy": "INCOMPLETE"
+    }
+  ]
+}

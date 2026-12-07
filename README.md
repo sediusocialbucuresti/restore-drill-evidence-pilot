@@ -24,3 +24,15 @@ For the optional LLM run, use llama.cpp build b13047 (bfc7585f8) and the [pinned
 [Packets, gold labels and raw predictions](results.json) · [Executable](evaluate.py) · [NIST Cybersecurity Framework 2.0](https://doi.org/10.6028/NIST.CSWP.29)
 
 The full evidence policy checks exercise identity, service identity, restore completion, restored-content hash and a recovery-time limit. Equality with the limit passes. Missing or out-of-scope evidence prevents sign-off. Eight scripted cases in translation are a regression fixture, not an independent validation, and no production environment or GPU was used. The policy consumes structured records. A future trial will test whether a model extracts those records accurately from previously unseen unstructured drill reports, and whether reviewers save time without increasing false sign-offs. The evaluator does not measure document authenticity or trust.
+
+## Automatic protection before sign-off
+
+The local LLM and the structured evidence check run as an approval gate. Disagreement, an incomplete packet, a failed check or an unavailable model holds the exercise. A successful result only makes it eligible for human review. Run it on a packet supplied by a trusted drill runner. Keep the expected digest, target and exercise identity under that runner's control. The prototype does not authenticate these inputs.
+
+    python3 guard.py packet.json --model-port 18636
+    python3 measure_guard.py --model-port 18636 --output guard-results.json
+    python3 -m unittest test_guard
+
+Use the llama-server settings above with port 18636. A packet is the value of the packet field in any case in results.json. The CLI writes a JSON action and returns 2 for HOLD, 0 for READY_FOR_HUMAN_REVIEW. The invoking approval workflow must honor the exit status.
+
+In a fresh local Qwen CPU run the gate held all 12 negative cases, including all 6 erroneous positive model verdicts. It forwarded 2 of 4 eligible cases to a human and held the other two. [Case-level results](guard-results.json) cover eight scripted scenarios in two languages. Each paired translation describes the same drill.
