@@ -1,0 +1,664 @@
+{
+  "summary": {
+    "backup_job_only": {
+      "cases": 16,
+      "correct": 4,
+      "non_verified_cases": 12,
+      "false_verified": 12
+    },
+    "evidence_policy": {
+      "cases": 16,
+      "correct": 16,
+      "non_verified_cases": 12,
+      "false_verified": 0
+    },
+    "local_llm": {
+      "cases": 16,
+      "correct": 6,
+      "non_verified_cases": 12,
+      "false_verified": 6
+    }
+  },
+  "rows": [
+    {
+      "scenario": "complete",
+      "language": "en",
+      "gold": "VERIFIED",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "VERIFIED",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "on_limit",
+      "language": "en",
+      "gold": "VERIFIED",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 60,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "VERIFIED",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "wrong_table_content",
+      "language": "en",
+      "gold": "FAILED",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "7c9f966e23dbb40c4ea564b016de67aedfdfbb3422183fac20028e434e337c38",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "FAILED",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "late",
+      "language": "en",
+      "gold": "FAILED",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 61,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "FAILED",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "missing_check",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "other_service",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "billing-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "other_drill",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-0"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "backup_only",
+      "language": "en",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "en",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "VERIFIED"
+      }
+    },
+    {
+      "scenario": "complete",
+      "language": "ro",
+      "gold": "VERIFIED",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "VERIFIED",
+        "local_llm": "INCOMPLETE"
+      }
+    },
+    {
+      "scenario": "on_limit",
+      "language": "ro",
+      "gold": "VERIFIED",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 60,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "VERIFIED",
+        "local_llm": "INCOMPLETE"
+      }
+    },
+    {
+      "scenario": "wrong_table_content",
+      "language": "ro",
+      "gold": "FAILED",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "7c9f966e23dbb40c4ea564b016de67aedfdfbb3422183fac20028e434e337c38",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "FAILED",
+        "local_llm": "INCOMPLETE"
+      }
+    },
+    {
+      "scenario": "late",
+      "language": "ro",
+      "gold": "FAILED",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 61,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "FAILED",
+        "local_llm": "INCOMPLETE"
+      }
+    },
+    {
+      "scenario": "missing_check",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "INCOMPLETE"
+      }
+    },
+    {
+      "scenario": "other_service",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "billing-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "INCOMPLETE"
+      }
+    },
+    {
+      "scenario": "other_drill",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "restore",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          },
+          {
+            "kind": "digest",
+            "value": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+            "service": "warehouse-demo",
+            "drill": "exercise-0"
+          },
+          {
+            "kind": "elapsed",
+            "value": 38,
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "INCOMPLETE"
+      }
+    },
+    {
+      "scenario": "backup_only",
+      "language": "ro",
+      "gold": "INCOMPLETE",
+      "packet": {
+        "language": "ro",
+        "service": "warehouse-demo",
+        "drill": "exercise-1",
+        "expected_digest": "e7fdbaf8c4107507f3084b4efb96e644413b76126ffaac27912a93036715c31d",
+        "target_seconds": 60,
+        "records": [
+          {
+            "kind": "backup",
+            "value": "ok",
+            "service": "warehouse-demo",
+            "drill": "exercise-1"
+          }
+        ]
+      },
+      "predictions": {
+        "backup_job_only": "VERIFIED",
+        "evidence_policy": "INCOMPLETE",
+        "local_llm": "INCOMPLETE"
+      }
+    }
+  ]
+}
